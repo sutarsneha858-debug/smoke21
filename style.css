@@ -1,0 +1,95 @@
+    :root {
+      --bg-obsidian: #0b0908;
+      --bg-charcoal: #14110f;
+      --accent-gold: #f5b041;
+      --accent-ember: #ff6a1a;
+    }
+    html, body {
+      background-color: #0b0908;
+      color: #f8f2e8;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #14110f; }
+    ::-webkit-scrollbar-thumb { background: #3a2d22; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #f5b041; }
+
+    /* Hero gradient & ember shimmer */
+    .gold-gradient-text {
+      background: linear-gradient(120deg, #fff3d1 0%, #f5b041 45%, #ff6a1a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .gold-btn {
+      background: linear-gradient(135deg, #f5b041 0%, #ff6a1a 100%);
+      color: #0b0908;
+      box-shadow: 0 10px 28px -8px rgba(255, 106, 26, 0.55);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .gold-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px -6px rgba(255, 106, 26, 0.72);
+      filter: brightness(1.06);
+    }
+    .glass-card {
+      background: rgba(24, 19, 16, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 176, 65, 0.16);
+    }
+    .glass-nav {
+      background: rgba(11, 9, 8, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(245, 176, 65, 0.14);
+    }
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Card image hover zoom */
+    .dish-card img {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .dish-card:hover img {
+      transform: scale(1.07);
+    }
+    .dish-card {
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .dish-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 176, 65, 0.42);
+      box-shadow: 0 18px 40px -18px rgba(255, 106, 26, 0.38);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .float-slow { animation: floatSlow 5s ease-in-out infinite; }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+      70% { box-shadow: 0 0 0 14px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+    .wa-pulse { animation: pulseRing 2.6s infinite; }
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .offer-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .offer-marquee:hover { animation-play-state: paused; }
+  
